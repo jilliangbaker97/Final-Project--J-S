@@ -233,6 +233,10 @@ uv run python -m ml.make_figures --scores results/tables/new_tuned_comparison_sc
 The figures take their person labels from the two tables, which must describe
 the same people.
 
+The exact commands that produced the committed tables and figures in
+`results/tables/` and `results/media/` are listed in the
+[README reproduction section](README.md#2026-12-03--reproduction-draft).
+
 ## 6. Using your own bank exports (data instructions)
 
 * Put each person's exports under `.data/<person>/<bank>/` (for example,

@@ -168,3 +168,14 @@ uv run python -m ml.feature_ablation --jillian jillian_transactions_labeled.csv 
 ```
 
 The comparison writes score, selection, and cross-person CSVs under `results/tables/`; the ablation writes its own score table. These new output names preserve the published tables. See [SETUP.md](SETUP.md#5-ml-workflow-our-project-question) for output details and [final results](results/final_results_nov19.md) for the published figures and interpretation.
+
+**Commands that produced the tables and figures in the [final results](results/final_results_nov19.md).** These commands write the tuned model comparison ([`tuned_comparison_nov19_scores.csv`](results/tables/tuned_comparison_nov19_scores.csv), [`tuned_comparison_nov19_selections.csv`](results/tables/tuned_comparison_nov19_selections.csv), [`tuned_comparison_nov19_cross_person.csv`](results/tables/tuned_comparison_nov19_cross_person.csv)), the feature ablation ([`feature_ablation_scores.csv`](results/tables/feature_ablation_scores.csv)), and the figures ([`accuracy_comparison.svg`](results/media/accuracy_comparison.svg), [`macro_f1_comparison.svg`](results/media/macro_f1_comparison.svg), [`feature_amount_effect.svg`](results/media/feature_amount_effect.svg)). Running these overwrites those files:
+
+```bash
+# results/tables/tuned_comparison_nov19_{scores,selections,cross_person}.csv
+uv run python -m ml.model_comparison --jillian jillian_transactions_labeled.csv --savanna savanna_transactions.csv --output results/tuned_comparison_nov19
+# results/tables/feature_ablation_scores.csv
+uv run python -m ml.feature_ablation --jillian jillian_transactions_labeled.csv --savanna savanna_transactions.csv --output results/tables/feature_ablation_scores.csv
+# results/media/{accuracy_comparison,macro_f1_comparison,feature_amount_effect}.svg
+uv run python -m ml.make_figures --scores results/tables/tuned_comparison_nov19_scores.csv --ablation results/tables/feature_ablation_scores.csv --media results/media
+```
